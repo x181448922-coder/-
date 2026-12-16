@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 效率工具箱 — 精选免费工具与高效率 AI 神器导航</title>
+  <meta name="description" content="精选亲测好用的 AI 效率工具与免费在线小工具：纯本地图片压缩 PixShrink、Gamma AI 做 PPT、ElevenLabs AI 配音、Make 自动化工作流。" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    .tool-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-950 text-slate-100 antialiased">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-white shadow-xl backdrop-blur">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <header class="mx-auto flex w-full max-w-xl items-center justify-between px-4 pt-5">
+    <button id="editConfigBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur transition hover:bg-white/20">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+      </svg>
+      <span id="editConfigLabel">配置我的推广链接</span>
+    </button>
+
+    <div class="flex items-center gap-2">
+      <button id="langToggleBtn" type="button" class="inline-flex items-center gap-1 rounded-full border border-indigo-400/30 bg-indigo-500/20 px-3 py-1.5 text-xs font-semibold text-indigo-200 backdrop-blur transition hover:bg-indigo-500/30">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span id="langToggleLabel">EN</span>
+      </button>
+      <button id="sharePageBtn" type="button" class="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur transition hover:bg-white/20" aria-label="Share">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+        <span id="shareLabel">分享</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Link-in-Bio Container -->
+  <main class="mx-auto w-full max-w-xl px-4 pb-12 pt-6">
+    <!-- Profile Header -->
+    <section class="text-center">
+      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 text-2xl font-bold text-white shadow-lg shadow-indigo-500/30 ring-4 ring-white/10">
+        <span id="avatarInitials">AI</span>
+      </div>
+      <h1 id="profileName" class="mt-4 text-xl font-bold tracking-tight text-white sm:text-2xl">
+        AI 效率工具箱
+      </h1>
+      <p id="profileBio" class="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-slate-300">
+        只推荐亲测好用、能帮你省时间或直接提效的 AI 工具与免费网页小神器。
+      </p>
+
+      <!-- Filter Pills -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2" role="tablist">
+        <button type="button" data-filter="all" class="filter-btn rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 shadow-sm transition">
+          全部推荐
+        </button>
+        <button type="button" data-filter="free" class="filter-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-white/15">
+          免费自研工具
+        </button>
+        <button type="button" data-filter="ai" class="filter-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-white/15">
+          AI 效率神器
+        </button>
+      </div>
+    </section>
+
+    <!-- Tool Cards -->
+    <section id="cardsContainer" class="mt-6 space-y-3.5"></section>
+
+    <!-- Quick Tip Box for Creator -->
+    <section class="mt-7 rounded-2xl border border-white/10 bg-white/5 p-4 text-center backdrop-blur-sm">
+      <p id="ctaBoxTitle" class="text-xs font-semibold text-indigo-200">收藏本页，持续更新最新免费工具与实测工作流</p>
+      <p id="ctaBoxSub" class="mt-1 text-xs text-slate-400">
+        站长提示：点击左上角「配置我的推广链接」填入你的联盟链接，可一键导出带真实链接的 index.html。
+      </p>
+    </section>
+
+    <!-- Footer + Affiliate Disclosure -->
+    <footer class="mt-8 text-center text-[11px] leading-relaxed text-slate-400">
+      <p id="disclosureText">
+        透明声明：本页部分外部软件链接包含推广联盟（Affiliate）参数，你通过链接注册或订阅不会产生额外费用，同时能支持我继续开发更多免费小工具。
+      </p>
+      <p id="copyrightText" class="mt-2 text-slate-500">
+        © 2026 AI 效率工具箱 · Built for Creators
+      </p>
+    </footer>
+  </main>
+
+  <!-- Creator Link Editor Modal -->
+  <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 text-slate-100 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
+        <div>
+          <h2 id="modalHeading" class="text-sm font-bold text-white">配置我的推广链接与个人信息</h2>
+          <p id="modalSub" class="text-xs text-slate-400">修改后会立即生效，并可导出可直接部署的 index.html</p>
+        </div>
+        <button id="closeModalBtn" type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white" aria-label="Close">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="configForm" class="flex-1 space-y-3.5 overflow-y-auto px-5 py-4 text-xs">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="inputNameZh" class="block font-semibold text-slate-300">中文主页名称</label>
+            <input id="inputNameZh" type="text" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="inputNameEn" class="block font-semibold text-slate-300">English Page Title</label>
+            <input id="inputNameEn" type="text" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 focus:border-indigo-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label for="inputPixshrinkUrl" class="block font-semibold text-emerald-300">轻图压缩 PixShrink 网址</label>
+          <input id="inputPixshrinkUrl" type="url" placeholder="https://yourdomain.com" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 focus:border-indigo-500 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="inputGammaUrl" class="block font-semibold text-indigo-300">Gamma 联盟推广链接</label>
+          <input id="inputGammaUrl" type="url" placeholder="https://gamma.app/..." class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 focus:border-indigo-500 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="inputElevenlabsUrl" class="block font-semibold text-violet-300">ElevenLabs 联盟推广链接</label>
+          <input id="inputElevenlabsUrl" type="url" placeholder="https://try.elevenlabs.io/..." class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 focus:border-indigo-500 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="inputMakeUrl" class="block font-semibold text-fuchsia-300">Make 联盟推广链接</label>
+          <input id="inputMakeUrl" type="url" placeholder="https://www.make.com/en/register?pc=..." class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 focus:border-indigo-500 focus:outline-none" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 border-t border-slate-800 pt-3.5">
+          <button id="exportHtmlBtn" type="button" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25">
+            导出已配置好的 index.html
+          </button>
+          <button id="saveConfigBtn" type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500">
+            保存并预览
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script id="hubConfigScript">
+    window.__HUB_DEFAULT_CONFIG__ = {
+      nameZh: 'AI 效率工具箱',
+      nameEn: 'AI Productivity Toolkit',
+      links: {
+        pixshrink: 'https://yourdomain.com',
+        gamma: 'https://gamma.app/',
+        elevenlabs: 'https://try.elevenlabs.io/a6zkcgr29tz7',
+        make: 'https://www.make.com/'
+      }
+    };
+  </script>
+
+  <script>
+    (function () {
+      const I18N = {
+        zh: {
+          htmlLang: 'zh-CN',
+          editConfig: '配置我的推广链接',
+          langBtn: 'EN',
+          share: '分享',
+          bio: '只推荐亲测好用、能帮你省时间或直接提效的 AI 工具与免费网页小神器。',
+          filters: { all: '全部推荐', free: '免费自研工具', ai: 'AI 效率神器' },
+          ctaBoxTitle: '收藏本页，持续更新最新免费工具与实测工作流',
+          ctaBoxSub: '站长提示：点击左上角「配置我的推广链接」填入你的联盟链接，可一键导出带真实链接的 index.html。',
+          disclosure: '透明声明：本页部分外部软件链接包含推广联盟（Affiliate）参数，你通过链接注册或订阅不会产生额外费用，同时能支持我继续开发更多免费小工具。',
+          copyright: '© 2026 AI 效率工具箱 · Built for Creators',
+          modalHeading: '配置我的推广链接与个人信息',
+          modalSub: '修改后会立即生效，并可导出可直接部署的 index.html',
+          exportBtn: '导出已配置好的 index.html',
+          saveBtn: '保存并预览',
+          toastCopied: '页面链接已复制到剪贴板',
+          toastSaved: '推广链接已保存并实时更新',
+          toastExported: '已导出 index.html，可直接上传 Cloudflare Pages',
+          toastLang: '已切换为中文界面',
+          cards: [
+            {
+              id: 'pixshrink',
+              category: 'free',
+              badge: '免费 · 零上传自研',
+              badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+              iconBg: 'from-emerald-500 to-teal-600',
+              title: '轻图压缩 PixShrink',
+              subtitle: '100% 浏览器本地批量压缩图片、一键转 WebP 并打包 ZIP，无水印不限张数。',
+              cta: '立即免费使用'
+            },
+            {
+              id: 'gamma',
+              category: 'ai',
+              badge: '做 PPT 神器 · 免费试用',
+              badgeClass: 'bg-indigo-500/20 text-indigo-200 border-indigo-400/30',
+              iconBg: 'from-indigo-500 to-blue-600',
+              title: 'Gamma — 1 分钟 AI 生成 PPT',
+              subtitle: '粘贴大纲自动排版配色，支持导出 PPTX/PDF，告别熬夜套模板。',
+              cta: '免费体验 Gamma'
+            },
+            {
+              id: 'elevenlabs',
+              category: 'ai',
+              badge: '短视频 / 跨境必备',
+              badgeClass: 'bg-violet-500/20 text-violet-200 border-violet-400/30',
+              iconBg: 'from-violet-500 to-purple-600',
+              title: 'ElevenLabs — 超逼真 AI 配音',
+              subtitle: '自带情绪起伏与停顿的自然人声，支持声音克隆与多语种视频配音。',
+              cta: '免费试听配音'
+            },
+            {
+              id: 'make',
+              category: 'ai',
+              badge: '0 代码 AI 自动化',
+              badgeClass: 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/30',
+              iconBg: 'from-fuchsia-500 to-pink-600',
+              title: 'Make — 24 小时自动工作流',
+              subtitle: '把 AI、表格、邮件和社媒拖拖拽拽连成流水线，自动替你干重复活。',
+              cta: '免费搭建工作流'
+            }
+          ]
+        },
+        en: {
+          htmlLang: 'en',
+          editConfig: 'Edit My Links',
+          langBtn: '中文',
+          share: 'Share',
+          bio: 'Hand-picked, battle-tested AI productivity tools and free browser utilities to save hours every week.',
+          filters: { all: 'All Picks', free: 'Free Web Tools', ai: 'AI Power Tools' },
+          ctaBoxTitle: 'Bookmark this page — updated regularly with tested workflows',
+          ctaBoxSub: 'Owner tip: Click "Edit My Links" above to paste your affiliate URLs and export a deploy-ready index.html.',
+          disclosure: 'Affiliate Disclosure: Some links on this page are affiliate links. If you sign up or upgrade through them, I may earn a commission at no extra cost to you.',
+          copyright: '© 2026 AI Productivity Toolkit · Built for Creators',
+          modalHeading: 'Configure Affiliate Links & Profile',
+          modalSub: 'Changes apply instantly — export a ready-to-deploy index.html anytime.',
+          exportBtn: 'Export Ready index.html',
+          saveBtn: 'Save & Preview',
+          toastCopied: 'Page link copied to clipboard',
+          toastSaved: 'Links saved and updated live',
+          toastExported: 'Exported index.html — ready for Cloudflare Pages',
+          toastLang: 'Switched to English',
+          cards: [
+            {
+              id: 'pixshrink',
+              category: 'free',
+              badge: 'FREE · 100% LOCAL',
+              badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+              iconBg: 'from-emerald-500 to-teal-600',
+              title: 'PixShrink — Private Image Compressor',
+              subtitle: 'Compress JPG/PNG to WebP & download batch ZIP right in your browser. Zero server uploads.',
+              cta: 'Open Free Tool'
+            },
+            {
+              id: 'gamma',
+              category: 'ai',
+              badge: 'AI SLIDES · FREE TIER',
+              badgeClass: 'bg-indigo-500/20 text-indigo-200 border-indigo-400/30',
+              iconBg: 'from-indigo-500 to-blue-600',
+              title: 'Gamma — AI Presentation Maker',
+              subtitle: 'Turn rough notes into polished slide decks and webpages in 60 seconds. Export to PPTX/PDF.',
+              cta: 'Try Gamma Free'
+            },
+            {
+              id: 'elevenlabs',
+              category: 'ai',
+              badge: 'CREATORS FAVORITE',
+              badgeClass: 'bg-violet-500/20 text-violet-200 border-violet-400/30',
+              iconBg: 'from-violet-500 to-purple-600',
+              title: 'ElevenLabs — Lifelike AI Voiceover',
+              subtitle: 'Ultra-realistic narration, voice cloning, and multilingual dubbing for YouTube & Shorts.',
+              cta: 'Try Voiceover Free'
+            },
+            {
+              id: 'make',
+              category: 'ai',
+              badge: 'NO-CODE AUTOMATION',
+              badgeClass: 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/30',
+              iconBg: 'from-fuchsia-500 to-pink-600',
+              title: 'Make — Visual AI Workflows',
+              subtitle: 'Connect AI, spreadsheets, email, and social apps on autopilot without writing code.',
+              cta: 'Start Automating Free'
+            }
+          ]
+        }
+      };
+
+      const ICONS = {
+        pixshrink: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+        gamma: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+        elevenlabs: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
+        make: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><line x1="8.7" y1="10.7" x2="15.3" y2="7.3"/><line x1="8.7" y1="13.3" x2="15.3" y2="16.7"/></svg>'
+      };
+
+      function loadConfig() {
+        const base = JSON.parse(JSON.stringify(window.__HUB_DEFAULT_CONFIG__));
+        try {
+          const saved = localStorage.getItem('ai_hub_config_v1');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return {
+              nameZh: parsed.nameZh || base.nameZh,
+              nameEn: parsed.nameEn || base.nameEn,
+              links: Object.assign({}, base.links, Object.fromEntries(Object.entries(parsed.links || {}).filter(([k, v]) => v && v !== 'https://elevenlabs.io/' && v !== 'https://www.make.com/' && v !== 'https://gamma.app/')))
+            };
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+        return base;
+      }
+
+      function getInitialLang() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const q = params.get('lang');
+          if (q === 'en' || q === 'zh') return q;
+          const saved = localStorage.getItem('ai_hub_lang');
+          if (saved === 'en' || saved === 'zh') return saved;
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+        return 'zh';
+      }
+
+      const state = {
+        lang: getInitialLang(),
+        filter: 'all',
+        config: loadConfig()
+      };
+
+      const cardsContainer = document.getElementById('cardsContainer');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const sharePageBtn = document.getElementById('sharePageBtn');
+      const editConfigBtn = document.getElementById('editConfigBtn');
+      const configModal = document.getElementById('configModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const configForm = document.getElementById('configForm');
+      const exportHtmlBtn = document.getElementById('exportHtmlBtn');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+
+      const inputNameZh = document.getElementById('inputNameZh');
+      const inputNameEn = document.getElementById('inputNameEn');
+      const inputPixshrinkUrl = document.getElementById('inputPixshrinkUrl');
+      const inputGammaUrl = document.getElementById('inputGammaUrl');
+      const inputElevenlabsUrl = document.getElementById('inputElevenlabsUrl');
+      const inputMakeUrl = document.getElementById('inputMakeUrl');
+
+      function t() {
+        return I18N[state.lang] || I18N.zh;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          });
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      function sanitizeUrl(url, fallback) {
+        const trimmed = (url || '').trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return fallback;
+      }
+
+      function render() {
+        const dict = t();
+        document.documentElement.lang = dict.htmlLang;
+        const activeName = state.lang === 'zh' ? state.config.nameZh : state.config.nameEn;
+        document.title = activeName;
+
+        document.getElementById('editConfigLabel').textContent = dict.editConfig;
+        document.getElementById('langToggleLabel').textContent = dict.langBtn;
+        document.getElementById('shareLabel').textContent = dict.share;
+        document.getElementById('profileName').textContent = activeName;
+        document.getElementById('profileBio').textContent = dict.bio;
+        document.getElementById('ctaBoxTitle').textContent = dict.ctaBoxTitle;
+        document.getElementById('ctaBoxSub').textContent = dict.ctaBoxSub;
+        document.getElementById('disclosureText').textContent = dict.disclosure;
+        document.getElementById('copyrightText').textContent = dict.copyright;
+        document.getElementById('modalHeading').textContent = dict.modalHeading;
+        document.getElementById('modalSub').textContent = dict.modalSub;
+        exportHtmlBtn.textContent = dict.exportBtn;
+        document.getElementById('saveConfigBtn').textContent = dict.saveBtn;
+
+        filterBtns.forEach((btn) => {
+          const key = btn.dataset.filter;
+          btn.textContent = dict.filters[key];
+          const isActive = state.filter === key;
+          btn.className = isActive
+            ? 'filter-btn rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 shadow-sm transition'
+            : 'filter-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-white/15';
+        });
+
+        const visibleCards = dict.cards.filter(
+          (c) => state.filter === 'all' || c.category === state.filter
+        );
+
+        cardsContainer.innerHTML = visibleCards
+          .map((card) => {
+            const href = sanitizeUrl(state.config.links[card.id], 'https://example.com');
+            return `
+              <a href="${href}" target="_blank" rel="noopener noreferrer sponsored" class="tool-card group block rounded-2xl border border-white/12 bg-white/[0.06] p-4 shadow-lg shadow-black/20 backdrop-blur hover:border-indigo-400/50 hover:bg-white/[0.10]">
+                <div class="flex items-start gap-3.5">
+                  <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${card.iconBg} text-white shadow-md">
+                    ${ICONS[card.id]}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="text-sm font-bold text-white sm:text-base">${card.title}</h2>
+                      <span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold ${card.badgeClass}">${card.badge}</span>
+                    </div>
+                    <p class="mt-1 text-xs leading-relaxed text-slate-300">${card.subtitle}</p>
+                    <div class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-300 transition group-hover:text-white">
+                      <span>${card.cta}</span>
+                      <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            `;
+          })
+          .join('');
+      }
+
+      function openConfigModal() {
+        inputNameZh.value = state.config.nameZh;
+        inputNameEn.value = state.config.nameEn;
+        inputPixshrinkUrl.value = state.config.links.pixshrink;
+        inputGammaUrl.value = state.config.links.gamma;
+        inputElevenlabsUrl.value = state.config.links.elevenlabs;
+        inputMakeUrl.value = state.config.links.make;
+        configModal.classList.remove('hidden');
+        configModal.classList.add('flex');
+      }
+
+      function closeConfigModal() {
+        configModal.classList.add('hidden');
+        configModal.classList.remove('flex');
+      }
+
+      function applyFormToConfig() {
+        state.config = {
+          nameZh: inputNameZh.value.trim() || window.__HUB_DEFAULT_CONFIG__.nameZh,
+          nameEn: inputNameEn.value.trim() || window.__HUB_DEFAULT_CONFIG__.nameEn,
+          links: {
+            pixshrink: sanitizeUrl(inputPixshrinkUrl.value, window.__HUB_DEFAULT_CONFIG__.links.pixshrink),
+            gamma: sanitizeUrl(inputGammaUrl.value, window.__HUB_DEFAULT_CONFIG__.links.gamma),
+            elevenlabs: sanitizeUrl(inputElevenlabsUrl.value, window.__HUB_DEFAULT_CONFIG__.links.elevenlabs),
+            make: sanitizeUrl(inputMakeUrl.value, window.__HUB_DEFAULT_CONFIG__.links.make)
+          }
+        };
+        try {
+          localStorage.setItem('ai_hub_config_v1', JSON.stringify(state.config));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+        render();
+      }
+
+      function exportConfiguredHtml() {
+        applyFormToConfig();
+        const clone = document.documentElement.cloneNode(true);
+        const modalInClone = clone.querySelector('#configModal');
+        if (modalInClone) {
+          modalInClone.classList.add('hidden');
+          modalInClone.classList.remove('flex');
+        }
+        const toastInClone = clone.querySelector('#toast');
+        if (toastInClone) {
+          toastInClone.classList.add('hidden');
+          toastInClone.classList.remove('flex');
+        }
+        const cfgScript = clone.querySelector('#hubConfigScript');
+        if (cfgScript) {
+          cfgScript.textContent = '\n    window.__HUB_DEFAULT_CONFIG__ = ' + JSON.stringify(state.config, null, 2) + ';\n  ';
+        }
+        const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(t().toastExported);
+      }
+
+      // Events
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      langToggleBtn.addEventListener('click', () => {
+        state.lang = state.lang === 'zh' ? 'en' : 'zh';
+        try {
+          localStorage.setItem('ai_hub_lang', state.lang);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+        render();
+        showToast(t().toastLang);
+      });
+
+      sharePageBtn.addEventListener('click', () => {
+        const shareUrl = window.location.href && window.location.href.startsWith('http')
+          ? window.location.href
+          : state.config.links.pixshrink;
+        copyText(shareUrl).then(() => showToast(t().toastCopied));
+      });
+
+      editConfigBtn.addEventListener('click', openConfigModal);
+      closeModalBtn.addEventListener('click', closeConfigModal);
+      configModal.addEventListener('click', (e) => {
+        if (e.target === configModal) closeConfigModal();
+      });
+
+      configForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        applyFormToConfig();
+        closeConfigModal();
+        showToast(t().toastSaved);
+      });
+
+      exportHtmlBtn.addEventListener('click', exportConfiguredHtml);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !configModal.classList.contains('hidden')) {
+          closeConfigModal();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
